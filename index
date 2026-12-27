@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | Jiancarla Jewelry</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f8f4ed;
+            padding: 25px;
+        }
+
+        .container {
+            display: flex;
+            width: 900px;
+            max-width: 100%;
+            min-height: 570px;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.10);
+        }
+
+        .image-side {
+            flex: 1;
+            background:
+              linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.2)),
+              url('https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=900')
+              center/cover;
+            display: flex;
+            align-items: flex-end;
+            padding: 40px;
+            color: white;
+        }
+
+        .image-side h2 {
+            font-size: 32px;
+            font-weight: normal;
+            line-height: 1.4;
+        }
+
+        .form-side {
+            flex: 1;
+            padding: 45px 40px;
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 25px;
+            color: #b18a4a;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 28px;
+            color: #28231c;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            text-align: center;
+            color: #888;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            margin-bottom: 17px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            color: #514633;
+            margin-bottom: 7px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd3c4;
+            border-radius: 5px;
+            outline: none;
+            font-size: 14px;
+            background: #fffefa;
+        }
+
+        input:focus {
+            border-color: #b18a4a;
+        }
+
+        .terms {
+            display: flex;
+            gap: 8px;
+            font-size: 12px;
+            color: #777;
+            margin: 20px 0;
+            align-items: flex-start;
+        }
+
+        .terms input {
+            width: auto;
+            margin-top: 2px;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #b18a4a;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        button:hover {
+            background: #8d6a35;
+        }
+
+        .login {
+            text-align: center;
+            font-size: 13px;
+            margin-top: 22px;
+            color: #777;
+        }
+
+        .login a {
+            color: #b18a4a;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        #message {
+            text-align: center;
+            font-size: 13px;
+            margin-top: 15px;
+        }
+
+        @media(max-width: 700px) {
+            .image-side {
+                display: none;
+            }
+
+            .form-side {
+                padding: 35px 25px;
+            }
+
+            .container {
+                max-width: 430px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="image-side">
+        <h2>Elegance is<br>always in style.</h2>
+    </div>
+
+    <div class="form-side">
+
+        <div class="logo">JIAN CARLA</div>
+        <p class="subtitle">JEWELRY COLLECTION</p>
+
+        <h1>Create Account</h1>
+        <p class="description">
+            Join us and discover timeless elegance.
+        </p>
+
+        <form id="signupForm">
+
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" id="fullname"
+                    placeholder="Enter your full name" required>
+            </div>
+
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" id="email"
+                    placeholder="Enter your email" required>
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="password"
+                    placeholder="Create a password"
+                    minlength="8" required>
+            </div>
+
+            <div class="input-group">
+                <label>Confirm Password</label>
+                <input type="password" id="confirmPassword"
+                    placeholder="Confirm your password" required>
+            </div>
+
+            <div class="terms">
+                <input type="checkbox" id="terms" required>
+                <span>I agree to the Terms & Conditions and Privacy Policy.</span>
+            </div>
+
+            <button type="submit">CREATE ACCOUNT</button>
+
+            <p id="message"></p>
+
+        </form>
+
+        <p class="login">
+            Already have an account?
+            <a href="login.html">Log In</a>
+        </p>
+
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
