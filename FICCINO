@@ -1,0 +1,185 @@
+from pathlib import Path
+
+html = r'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f3ec">
+<title>FICCINO — More Than Jewellery</title>
+<style>
+:root{
+  --ink:#24211d; --gold:#b18a52; --gold-dark:#8e6b3d;
+  --cream:#f7f3ec; --paper:#fffdf9; --muted:#756d62;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+a{color:inherit;text-decoration:none}
+header{height:82px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:rgba(255,253,249,.96);border-bottom:1px solid #e5d9c8;position:sticky;top:0;z-index:20}
+.logo{font-size:29px;letter-spacing:.35em;font-weight:400;color:#30271e}
+nav{display:flex;gap:36px;align-items:center}
+nav a{font-size:12px;letter-spacing:.16em;text-transform:uppercase;transition:color .2s}
+nav a:hover{color:var(--gold-dark)}
+.menu-toggle{display:none;border:0;background:none;font-size:25px;color:var(--ink)}
+.hero{min-height:590px;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:70px 8%;gap:40px;background:linear-gradient(110deg,#f8f4ed 0%,#f1e9dc 52%,#e8dcc9 100%);overflow:hidden}
+.eyebrow{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-dark)}
+.hero h1{font-size:clamp(48px,6vw,82px);font-weight:400;line-height:.98;letter-spacing:.035em;margin:20px 0 12px}
+.script{font-style:italic;font-size:clamp(25px,3vw,39px);color:var(--gold-dark);margin:0 0 20px}
+.hero p{font-size:16px;line-height:1.8;color:#62594f;max-width:430px}
+.btn{display:inline-block;margin-top:22px;padding:15px 27px;border:1px solid var(--gold-dark);font-size:11px;letter-spacing:.18em;text-transform:uppercase;transition:.25s}
+.btn:hover{background:var(--ink);color:white;border-color:var(--ink)}
+.hero-photo{height:440px;position:relative}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center;border-radius:48% 48% 3px 3px;box-shadow:20px 22px 0 rgba(177,138,82,.14)}
+.photo-note{position:absolute;right:-15px;bottom:22px;background:var(--paper);padding:14px 20px;font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:var(--gold-dark);box-shadow:0 8px 25px #55452a18}
+.section{padding:82px 7%}
+.section-head{text-align:center;margin:0 auto 42px}
+.section-head .eyebrow{margin-bottom:12px}
+.section-head h2{font-size:clamp(30px,4vw,43px);font-weight:400;margin:0;letter-spacing:.06em}
+.section-head p{color:var(--muted);font-size:14px;line-height:1.7;margin:13px auto 0;max-width:550px}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;max-width:1180px;margin:auto}
+.product{background:var(--paper);padding:13px 13px 24px;text-align:center;border:1px solid #e8ddcd;transition:transform .25s,box-shadow .25s}
+.product:hover{transform:translateY(-6px);box-shadow:0 18px 35px #5b432018}
+.product img{width:100%;height:310px;object-fit:cover;display:block;background:#eee5d8}
+.product h3{font-size:19px;font-weight:400;margin:22px 0 8px}
+.product p{font-size:13px;line-height:1.7;color:var(--muted);max-width:280px;margin:0 auto}
+.product a{display:inline-block;margin-top:17px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-dark);border-bottom:1px solid #cbb38e;padding-bottom:5px}
+.story{display:grid;grid-template-columns:1fr 1fr;min-height:430px;background:#e9dfd0}
+.story-image{min-height:380px;background:linear-gradient(#0001,#0001),url('https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1400&q=85') center/cover}
+.story-copy{padding:70px 12%;display:flex;flex-direction:column;justify-content:center}
+.story-copy h2{font-weight:400;font-size:clamp(32px,4vw,48px);margin:13px 0 18px}
+.story-copy p{font-size:15px;line-height:1.9;color:#5e554b;max-width:480px}
+.newsletter{padding:70px 7%;text-align:center;background:#2b2722;color:#fffaf2}
+.newsletter .eyebrow{color:#d8bb8e}
+.newsletter h2{font-weight:400;font-size:35px;letter-spacing:.08em;margin:12px 0}
+.newsletter p{color:#ddd2c2;font-size:14px;line-height:1.7}
+.signup{display:flex;max-width:520px;margin:28px auto 0;border-bottom:1px solid #c7a879}
+.signup input{flex:1;min-width:0;padding:15px 10px;background:transparent;border:0;outline:0;color:white;font:14px Georgia}
+.signup input::placeholder{color:#d6cbbc}
+.signup button{border:0;background:#d5b98e;color:#2b2722;padding:0 22px;letter-spacing:.1em;text-transform:uppercase;font:11px Georgia;cursor:pointer}
+footer{padding:36px 7%;display:flex;justify-content:space-between;align-items:center;gap:20px;background:#f4eee4;border-top:1px solid #dfd1bd}
+footer .logo{font-size:22px}
+footer p{font-size:11px;letter-spacing:.12em;color:#71675b}
+.social{display:flex;gap:20px;font-size:12px;letter-spacing:.08em}
+.social a:hover{color:var(--gold-dark)}
+@media(max-width:760px){
+ header{height:70px;padding:0 6%}.logo{font-size:22px}
+ .menu-toggle{display:block}
+ nav{display:none;position:absolute;top:69px;left:0;right:0;padding:22px 7%;background:var(--paper);border-bottom:1px solid #e5d9c8;flex-direction:column;align-items:flex-start;gap:22px}
+ nav.open{display:flex}
+ .hero{grid-template-columns:1fr;padding:58px 7%;gap:35px}
+ .hero-photo{height:340px;max-width:520px;width:100%;margin:auto}
+ .products{grid-template-columns:1fr;max-width:430px}
+ .product img{height:340px}
+ .story{grid-template-columns:1fr}
+ .story-image{min-height:300px}
+ .story-copy{padding:55px 8%}
+ footer{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#home" aria-label="Ficcino home">FICCINO</a>
+  <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" onclick="toggleMenu()">☰</button>
+  <nav id="nav">
+    <a href="#home">Home</a><a href="#collection">Collection</a><a href="#story">Our Story</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div>
+    <div class="eyebrow">Thoughtful details · Timeless sparkle</div>
+    <h1>A TOUCH OF<br>BRILLIANCE</h1>
+    <div class="script">More than jewellery.</div>
+    <p>Little details. Beautiful moments. Pieces that make every day feel special.</p>
+    <a class="btn" href="#collection">Discover the collection&nbsp; →</a>
+  </div>
+  <div class="hero-photo">
+    <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1200&q=85" alt="Elegant gold jewellery">
+    <div class="photo-note">Made to mean something</div>
+  </div>
+</section>
+
+<section class="section" id="collection">
+  <div class="section-head">
+    <div class="eyebrow">The Ficcino edit</div>
+    <h2>Discover the Collection</h2>
+    <p>Find the little something that feels like you.</p>
+  </div>
+  <div class="products">
+    <article class="product">
+      <img src="https://sites.google.com/sitesv-images-rt/APXyLQeggHtzdm8dsmEDIaSv32jpr0Tx38hKSSH90qoZbzxvEZ3AlL0lK1GWDUta9KyT5nEoGD_qnk0Kt_wH84gBFj8h5Mbt7_YTNKSohnLkN-sVo71Id9HqpM9e9fDqlbzn_inEHE5omYVO8ozDwxZ-1sQxlOXAB0nuDprPJ5r9meh2fnHszxzQjrISFGMaxd2-Bz4MGlGD6ai4E4ioy0LyaSg29H1V3m-MiQzjSw_N=w1280" alt="Gold safety pin necklace with heart pendant">
+      <h3>Safety Pin Necklace</h3>
+      <p>A stylish safety pin necklace that adds a unique, edgy, and elegant touch to your everyday look.</p>
+      <a href="#contact">Discover piece&nbsp; →</a>
+    </article>
+    <article class="product">
+      <img src="https://sites.google.com/sitesv-images-rt/APXyLQeM3YIwfmGackf71Ew_FpvMBTUzJiX307X0e31PmT9jDJmGYpsSUtbA1vW_42sqmxBcRX96gA5ORG1gTmUmzRw2goFZt0G7rGY9jPrUKw6xhpNgk3AqvI8fvyctoR44kf6V2JUitfcmLSJLM7RNB7YiBTaCD7HRl1OgQ6KJk8J2sqg-QlcOX24fv_DJF0Dt5bRhxxdYW0cnuEiWDrHCYwGqsZf5DB7iQeKRMHkYueE=w1280" alt="Gold inlaid tennis bracelet">
+      <h3>Inlaid Tennis Bracelet</h3>
+      <p>A sparkling tennis bracelet that adds timeless elegance and a touch of luxury to your everyday style.</p>
+      <a href="#contact">Discover piece&nbsp; →</a>
+    </article>
+    <article class="product">
+      <img src="https://sites.google.com/sitesv-images-rt/APXyLQecQ-TRTRX858ORKVEyna-oQ2ytbbiUrqr5fI7IayZOL1UKCBOXlNHoRUCK4Zl_ENXw46W0_6sX-C55U6394chivwXCE6tFu_pTcyMsN9rgGDohleapfxt057tvNMRi7uDsaxaOcEKj8YK-kIFILF8mMDIRaiVVsHINly3bXAerGjej3BlHCaF_DZigUWybaxlyPn79OlEw3Sd1rWJNIymNQtcRMin8bd54jFCC=w1280" alt="Gold micro pave ring">
+      <h3>Micro Pave Hollow Ring</h3>
+      <p>A delicate micro pave hollow ring that combines sparkling details and modern elegance for a timeless, luxurious look.</p>
+      <a href="#contact">Discover piece&nbsp; →</a>
+    </article>
+  </div>
+</section>
+
+<section class="story" id="story">
+  <div class="story-image" role="img" aria-label="Jewellery styling photograph"></div>
+  <div class="story-copy">
+    <div class="eyebrow">The heart of Ficcino</div>
+    <h2>Made to mean<br>something.</h2>
+    <p>At Ficcino, we believe jewellery is more than something you wear. It is a little reminder of who you are, the moments you treasure, and the confidence you carry with you.</p>
+    <a class="btn" href="#contact">Our story&nbsp; →</a>
+  </div>
+</section>
+
+<section class="newsletter" id="contact">
+  <div class="eyebrow">A little note from us</div>
+  <h2>Stay in the Sparkle</h2>
+  <p>Be the first to hear about new pieces, special releases, and stories worth sharing.</p>
+  <form class="signup" onsubmit="subscribe(event)">
+    <input type="email" id="email" placeholder="Enter your email address" aria-label="Email address" required>
+    <button type="submit">Sign me up&nbsp; →</button>
+  </form>
+</section>
+</main>
+
+<footer>
+  <a class="logo" href="#home">FICCINO</a>
+  <p>Thoughtful details and timeless sparkle.</p>
+  <div class="social"><a href="#contact">Instagram</a><a href="#contact">Facebook</a><a href="mailto:hello@ficcino.com">Email us</a></div>
+  <p>© <span id="year"></span> FICCINO. ALL RIGHTS RESERVED.</p>
+</footer>
+
+<script>
+function toggleMenu(){
+  const nav=document.getElementById('nav');
+  const button=document.querySelector('.menu-toggle');
+  const open=nav.classList.toggle('open');
+  button.setAttribute('aria-expanded',open?'true':'false');
+}
+document.querySelectorAll('#nav a').forEach(link=>link.addEventListener('click',()=>{
+  document.getElementById('nav').classList.remove('open');
+  document.querySelector('.menu-toggle').setAttribute('aria-expanded','false');
+}));
+function subscribe(event){
+  event.preventDefault();
+  const email=document.getElementById('email').value;
+  alert('Thank you for subscribing! Your email is: '+email);
+  event.target.reset();
+}
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>'''
+
+path = Path("/mnt/data/ficcino-recreated-website.html")
+path.write_text(html, encoding="utf-8")
+print(f"Created: {path}")
